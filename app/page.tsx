@@ -1,6 +1,5 @@
 "use client";
 import { Hero } from "@/components/Hero";
-import ProductsPage from "@/app/products/page";
 import { FeaturedShoes } from "@/components/featured-shoes";
 import type { Product } from "@/types/types";
 
@@ -58,7 +57,6 @@ export default function HomePage() {
   return (
     <section className="">
       <Hero />
-      <ProductsPage searchParams={{ category: "footwear" }} />
       <FeaturedShoes products={products} />
     </section>
   );

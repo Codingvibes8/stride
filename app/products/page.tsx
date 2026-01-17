@@ -11,11 +11,11 @@ import {
 import { shoeProducts } from "@/constants/products";
 
 export interface ProductsPageProps {
-  searchParams: {
+  searchParams: Promise<{
     category?: string;
     sort?: string;
     page?: string;
-  };
+  }>;
 }
 
 function getProducts(category?: string, sort?: string): Product[] {
@@ -47,9 +47,10 @@ function getProducts(category?: string, sort?: string): Product[] {
   return filteredProducts;
 }
 
-export default function ProductsPage({ searchParams }: ProductsPageProps) {
-  const category = searchParams.category || "all";
-  const sort = searchParams.sort || "newest";
+export default async function ProductsPage({ searchParams }: ProductsPageProps) {
+  const params = await searchParams;
+  const category = params.category || "all";
+  const sort = params.sort || "newest";
 
   const products = getProducts(category, sort);
 
