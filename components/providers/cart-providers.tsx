@@ -58,6 +58,8 @@ export function CartProvider({ children }: CartProviderProps) {
           price: item.price,
           name: item.name,
           image: item.image,
+          size: item.size,
+          color: item.color,
         }));
 
         await supabase.from("cart_items").upsert(cartItemsToInsert, {
@@ -66,7 +68,7 @@ export function CartProvider({ children }: CartProviderProps) {
       }
 
       if (items.length === 0 && dbCart?.length) {
-        const cartItems: CartItem[] = dbCart.map((item: any) => ({
+        const cartItems: CartItem[] = dbCart.map((item) => ({
           id: item.id,
           user_id: item.user_id,
           product_id: item.product_id,
@@ -110,6 +112,8 @@ export function CartProvider({ children }: CartProviderProps) {
           price: item.price,
           name: item.name,
           image: item.image,
+          size: item.size,
+          color: item.color,
         }));
 
         await supabase.from("cart_items").upsert(cartItemsToSave, {

@@ -37,7 +37,10 @@ export const useCartStore = create<CartStore>()(
           });
         } else {
           set({
-            items: [...items, { ...newItem, id: crypto.randomUUID() }],
+            items: [
+              ...items,
+              { ...newItem, id: crypto.randomUUID(), created_at: new Date().toISOString() },
+            ],
           });
         }
       },
